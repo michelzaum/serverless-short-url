@@ -1,0 +1,17 @@
+{
+  "name": "serverless-short-url",
+  "version": "1.0.0",
+  "description": "This template deploys an HTTP API on AWS Lambda and API Gateway with Node.js. One `GET /` endpoint returns a JSON message. Start here when you want an HTTP endpoint and no database.",
+  "main": "handler.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
+  }
+}
