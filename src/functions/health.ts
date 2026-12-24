@@ -1,4 +1,4 @@
-export async function health(event) {
+export async function handler() {
   return {
     statusCode: 200,
     body: JSON.stringify({
