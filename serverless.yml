@@ -10,14 +10,6 @@ provider:
   architecture: arm64
   region: us-east-1
 
-functions:
-  hello:
-    handler: handler.hello
-    events:
-      - httpApi:
-          path: /
-          method: get
-
 package:
   individually: true
 
@@ -30,3 +22,11 @@ build:
       - '@aws-sdk/*'
     exclude:
       - '@aws-sdk/*'
+
+functions:
+  hello:
+    handler: handler.health
+    events:
+      - httpApi:
+          path: /health
+          method: get
