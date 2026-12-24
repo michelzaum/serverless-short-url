@@ -1,11 +1,13 @@
 import { APIGatewayProxyEventV2 } from "aws-lambda";
+
 import { formatResponse } from "../utils/formatResponse";
+import { isValidUrl } from "../utils/isValidUrl";
 
 export async function handler(event: APIGatewayProxyEventV2) {
   try {
     const { url } = JSON.parse(event.body || '{}');
 
-    if (!url) {
+    if (!url || !isValidUrl(url)) {
       return formatResponse(400, {
         message: 'Missing or invalid url',
       });
