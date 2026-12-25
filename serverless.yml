@@ -9,6 +9,14 @@ provider:
   runtime: nodejs24.x
   architecture: arm64
   region: us-east-1
+  iam:
+    role:
+      statements:
+        - Effect: Allow
+          Action:
+            - dynamodb:PutItem
+          Resource:
+            - !GetAtt LinksTable.Arn
 
 package:
   individually: true
