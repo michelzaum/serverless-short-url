@@ -1,7 +1,7 @@
 import { APIGatewayProxyEventV2 } from "aws-lambda";
 
-import { formatResponse } from "../utils/formatResponse";
-import { isValidUrl } from "../utils/isValidUrl";
+import { formatResponse } from "../../../utils/formatResponse";
+import { isValidUrl } from "../../../utils/isValidUrl";
 
 export async function handler(event: APIGatewayProxyEventV2) {
   try {

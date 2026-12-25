@@ -24,14 +24,14 @@ build:
       - '@aws-sdk/*'
 
 functions:
-  hello:
-    handler: src/functions/health.handler
+  health:
+    handler: src/presentation/http/handlers/health.handler
     events:
       - httpApi:
           path: /health
           method: get
   createShortUrl:
-    handler: src/functions/createShortUrl.handler
+    handler: src/presentation/http/handlers/createShortUrl.handler
     events:
       - httpApi:
           path: /createShortUrl
