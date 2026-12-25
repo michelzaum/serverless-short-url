@@ -9,6 +9,14 @@ provider:
   runtime: nodejs24.x
   architecture: arm64
   region: us-east-1
+  iam:
+    role:
+      statements:
+        - Effect: Allow
+          Action:
+            - dynamodb:PutItem
+          Resource:
+            - !GetAtt LinksTable.Arn
 
 package:
   individually: true
@@ -24,15 +32,29 @@ build:
       - '@aws-sdk/*'
 
 functions:
-  hello:
-    handler: src/functions/health.handler
+  health:
+    handler: src/presentation/http/handlers/health.handler
     events:
       - httpApi:
           path: /health
           method: get
   createShortUrl:
-    handler: src/functions/createShortUrl.handler
+    handler: src/presentation/http/handlers/createShortUrl.handler
     events:
       - httpApi:
           path: /createShortUrl
           method: post
+
+resources:
+  Resources:
+    LinksTable:
+      Type: AWS::DynamoDB::Table
+      Properties:
+        TableName: LinksTable
+        BillingMode: PAY_PER_REQUEST
+        AttributeDefinitions:
+          - AttributeName: code
+            AttributeType: S
+        KeySchema:
+          - AttributeName: code
+            KeyType: HASH
