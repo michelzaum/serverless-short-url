@@ -10,7 +10,9 @@ export async function handler(event: APIGatewayProxyEventV2) {
 
     const response = await createShortUrlUseCase.execute(url);
 
-    return response;
+    return formatResponse(201, {
+      shortUrl: response,
+    });
   } catch {
     return formatResponse(500, {
       message: 'An error happened while creating short url.',
