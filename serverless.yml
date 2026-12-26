@@ -42,7 +42,7 @@ functions:
     handler: src/presentation/http/handlers/createShortUrl.handler
     events:
       - httpApi:
-          path: /createShortUrl
+          path: /url
           method: post
 
 resources:
