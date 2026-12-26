@@ -13,7 +13,7 @@ export class DynamoDbLinkRepository implements LinkRepository {
           originalUrl,
           createdAt: Date.now(),
         },
-        ReturnValues: 'ALL_NEW',
+        ConditionExpression: 'attribute_not_exists(code)',
       });
 
       await dynamoDBClient.send(command);
