@@ -18,7 +18,9 @@ export class CreateShortUrlUseCase {
 
       await this.linkRepository.createShortUrl(originalUrl, code);
 
-      return code;
+      return formatResponse(201, {
+        shortUrl: `http://localhost:3000/${code}`, // temporarily using localhost
+      });
     } catch (error) {
       console.log('Error generating new short url: ', error);
     }
