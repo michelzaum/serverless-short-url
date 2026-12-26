@@ -5,17 +5,20 @@ import { LinkRepository } from "../../../domain/repositories/linkRepository";
 
 export class DynamoDbLinkRepository implements LinkRepository {
   async createShortUrl(originalUrl: string, code: string) {
-    const command = new PutCommand({
-      TableName: 'LinksTable',
-      Item: {
-        code,
-        originalUrl,
-        createdAt: Date.now(),
-      },
-    });
+    try {
+      const command = new PutCommand({
+        TableName: 'LinksTable',
+        Item: {
+          code,
+          originalUrl,
+          createdAt: Date.now(),
+        },
+        ReturnValues: 'ALL_NEW',
+      });
 
-    const response = await dynamoDBClient.send(command);
-
-    return '';
+      await dynamoDBClient.send(command);
+    } catch (error) {
+      console.log('Error adding new url in database: ', error);
+    }
   }
 }

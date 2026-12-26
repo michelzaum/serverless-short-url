@@ -1,3 +1,3 @@
 export interface LinkRepository {
-  createShortUrl: (originalUrl: string, code: string) => Promise<string>;
+  createShortUrl: (originalUrl: string, code: string) => Promise<void>;
 }
