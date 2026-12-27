@@ -13,7 +13,13 @@ export async function handler(event: APIGatewayProxyEventV2) {
     return formatResponse(201, {
       shortUrl: response,
     });
-  } catch {
+  } catch (error) {
+    if (error instanceof SyntaxError) {
+      return formatResponse(400, {
+        message: 'Invalid JSON body',
+      });
+    }
+
     return formatResponse(500, {
       message: 'An error happened while creating short url.',
     });
