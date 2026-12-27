@@ -20,6 +20,7 @@ provider:
   environment:
     SHORT_LINKS_TABLE:
       Ref: LinksTable
+    SHORT_URL_API_URL: !GetAtt HttpApi.ApiEndpoint
 
 package:
   individually: true
