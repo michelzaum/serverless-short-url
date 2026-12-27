@@ -1,3 +1,4 @@
 export function formatShortUrl(code: string): string {
-  return `http://localhost:3000/${code}`; // temporarily using localhost
+  const apiUrl = process.env.SHORT_URL_API_URL;
+  return `${apiUrl}/${code}`;
 }
