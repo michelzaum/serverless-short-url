@@ -17,6 +17,9 @@ provider:
             - dynamodb:PutItem
           Resource:
             - !GetAtt LinksTable.Arn
+  environment:
+    SHORT_LINKS_TABLE:
+      Ref: LinksTable
 
 package:
   individually: true
