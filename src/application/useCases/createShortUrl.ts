@@ -10,7 +10,7 @@ export class CreateShortUrlUseCase {
   async execute(originalUrl: string) {
     try {
       if (!originalUrl || !isValidUrl(originalUrl)) {
-        return new Error('Missing or invalid url');
+        throw new Error('Missing or invalid url');
       }
 
       const code = generateCode();
