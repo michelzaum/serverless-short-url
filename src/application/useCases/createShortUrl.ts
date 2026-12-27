@@ -8,18 +8,14 @@ export class CreateShortUrlUseCase {
   constructor(private readonly linkRepository: LinkRepository) { }
 
   async execute(originalUrl: string) {
-    try {
-      if (!originalUrl || !isValidUrl(originalUrl)) {
-        throw new Error('Missing or invalid url');
-      }
-
-      const code = generateCode();
-
-      await this.linkRepository.createShortUrl(originalUrl, code);
-
-      return formatShortUrl(code);
-    } catch (error) {
-      throw new Error(`Error generating new short url: ${error}`);
+    if (!originalUrl || !isValidUrl(originalUrl)) {
+      throw new Error('Missing or invalid url');
     }
+
+    const code = generateCode();
+
+    await this.linkRepository.createShortUrl(originalUrl, code);
+
+    return formatShortUrl(code);
   }
 }
