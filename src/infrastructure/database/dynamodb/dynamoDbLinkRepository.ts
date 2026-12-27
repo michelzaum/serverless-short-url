@@ -7,7 +7,7 @@ export class DynamoDbLinkRepository implements LinkRepository {
   async createShortUrl(originalUrl: string, code: string) {
     try {
       const command = new PutCommand({
-        TableName: 'LinksTable',
+        TableName: process.env.SHORT_LINKS_TABLE,
         Item: {
           code,
           originalUrl,
