@@ -19,7 +19,7 @@ export class CreateShortUrlUseCase {
 
       return formatShortUrl(code);
     } catch (error) {
-      console.log('Error generating new short url: ', error);
+      throw new Error(`Error generating new short url: ${error}`);
     }
   }
 }

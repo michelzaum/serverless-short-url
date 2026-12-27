@@ -18,7 +18,7 @@ export class DynamoDbLinkRepository implements LinkRepository {
 
       await dynamoDBClient.send(command);
     } catch (error) {
-      console.log('Error adding new url in database: ', error);
+      throw new Error(`Error adding new url in database: ${error}`);
     }
   }
 }
