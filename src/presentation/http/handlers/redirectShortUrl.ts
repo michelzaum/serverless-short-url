@@ -1,7 +1,19 @@
+import { APIGatewayProxyEventV2 } from "aws-lambda";
+import { redirectShortUrlUseCase } from "../../../main/factories";
 import { formatResponse } from "../../../shared/utils/formatResponse";
 
-export async function handler() {
-  return formatResponse(200, {
-    message: 'everything ok with redirectShortUrl!',
-  });
+export async function handler(event: APIGatewayProxyEventV2) {
+  try {
+    const { code } = event.pathParameters;
+
+    const response = await redirectShortUrlUseCase.execute(code);
+
+    return formatResponse(200, {
+      response
+    });
+  } catch {
+    return formatResponse(500, {
+      message: 'some error happened',
+    });
+  }
 }
