@@ -15,6 +15,7 @@ provider:
         - Effect: Allow
           Action:
             - dynamodb:PutItem
+            - dynamodb:GetItem
           Resource:
             - !GetAtt LinksTable.Arn
   environment:
