@@ -8,9 +8,10 @@ export async function handler(event: APIGatewayProxyEventV2) {
 
     const response = await redirectShortUrlUseCase.execute(code);
 
-    return formatResponse(200, {
-      response
-    });
+    return formatResponse(302,
+      {},
+      { Location: response }
+    );
   } catch {
     return formatResponse(500, {
       message: 'some error happened',
