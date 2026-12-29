@@ -1,15 +1,16 @@
+import { Link } from "../../domain/entities/link";
 import { LinkRepository } from "../../domain/repositories/linkRepository";
 
 export class GetShortUrlUseCase {
   constructor(private readonly linkRepository: LinkRepository) { }
 
   async execute(code: string) {
-    const response = await this.linkRepository.redirectShortUrl(code);
+    const { originalUrl } = await this.linkRepository.redirectShortUrl(code) as Link;
 
-    if (!response) {
+    if (!originalUrl) {
       throw Error('Url not found');
     }
 
-    return response;
+    return originalUrl;
   }
 }
