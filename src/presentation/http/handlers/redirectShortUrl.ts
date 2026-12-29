@@ -4,7 +4,13 @@ import { formatResponse } from "../../../shared/utils/formatResponse";
 
 export async function handler(event: APIGatewayProxyEventV2) {
   try {
-    const { code } = event.pathParameters;
+    const code = event.pathParameters?.code;
+
+    if (!code) {
+      return formatResponse(400, {
+        message: 'Code is required',
+      });
+    }
 
     const response = await redirectShortUrlUseCase.execute(code);
 
