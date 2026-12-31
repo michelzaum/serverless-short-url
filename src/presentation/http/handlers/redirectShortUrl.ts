@@ -28,7 +28,7 @@ export async function handler(event: APIGatewayProxyEventV2) {
     }
 
     return formatResponse(HttpCodes.InternalServerError, {
-      message: 'Some error happened',
+      message: 'An error happened while redirecting to the url.',
     })
   }
 }
