@@ -3,6 +3,7 @@ import { APIGatewayProxyEventV2 } from "aws-lambda";
 import { createShortUrlUseCase } from '../../../main/factories';
 
 import { formatResponse } from "../../../shared/utils/formatResponse";
+import { AppError } from "../../../application/errors/AppError";
 
 export async function handler(event: APIGatewayProxyEventV2) {
   try {
@@ -17,6 +18,12 @@ export async function handler(event: APIGatewayProxyEventV2) {
     if (error instanceof SyntaxError) {
       return formatResponse(400, {
         message: 'Invalid JSON body',
+      });
+    }
+
+    if (error instanceof AppError) {
+      return formatResponse(error.statusCode, {
+        message: error.description,
       });
     }
 
