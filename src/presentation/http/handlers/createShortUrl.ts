@@ -26,7 +26,9 @@ export async function handler(event: APIGatewayProxyEventV2) {
     });
   } catch (error) {
     if (error instanceof SyntaxError) {
-      throw new InvalidJsonFormatError();
+      return formatResponse(HttpCodes.BadRequest, {
+        message: 'Invalid JSON format',
+      });
     }
 
     if (error instanceof AppError) {
