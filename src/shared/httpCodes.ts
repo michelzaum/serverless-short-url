@@ -8,4 +8,5 @@ export enum HttpCodes {
   Created = 201,
   NoContent = 204,
   Ok = 200,
+  Found = 302,
 }
