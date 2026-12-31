@@ -1,6 +1,8 @@
 import { APIGatewayProxyEventV2 } from "aws-lambda";
 import { redirectShortUrlUseCase } from "../../../main/factories";
 import { formatResponse } from "../../../shared/utils/formatResponse";
+import { AppError } from "../../../application/errors/AppError";
+import { HttpCodes } from "../../../shared/httpCodes";
 
 export async function handler(event: APIGatewayProxyEventV2) {
   try {
@@ -18,9 +20,15 @@ export async function handler(event: APIGatewayProxyEventV2) {
       {},
       { Location: response }
     );
-  } catch {
-    return formatResponse(500, {
-      message: 'some error happened',
-    });
+  } catch (error) {
+    if (error instanceof AppError) {
+      return formatResponse(error.statusCode, {
+        message: error.message,
+      });
+    }
+
+    return formatResponse(HttpCodes.InternalServerError, {
+      message: 'Some error happened',
+    })
   }
 }
