@@ -9,16 +9,21 @@ import { InvalidJsonFormatError } from "../errors/InvalidJsonFormat";
 
 export async function handler(event: APIGatewayProxyEventV2) {
   try {
+    if (!event.body) {
+      throw new InvalidJsonFormatError();
+    }
+
+    const body = JSON.parse(event.body);
+
     if (
-      !event.body
-      || event.body === 'null'
-      || event.body === 'undefined'
+      !body
+      || typeof body !== 'object'
+      || Array.isArray(body)
     ) {
       throw new InvalidJsonFormatError();
     }
 
-    const { url } = JSON.parse(event.body);
-
+    const { url } = body;
     const response = await createShortUrlUseCase.execute(url);
 
     return formatResponse(HttpCodes.Created, {
