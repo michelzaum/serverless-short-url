@@ -9,14 +9,14 @@ export async function handler(event: APIGatewayProxyEventV2) {
     const code = event.pathParameters?.code;
 
     if (!code) {
-      return formatResponse(400, {
+      return formatResponse(HttpCodes.BadRequest, {
         message: 'Code is required',
       });
     }
 
     const response = await redirectShortUrlUseCase.execute(code);
 
-    return formatResponse(302,
+    return formatResponse(HttpCodes.Found,
       {},
       { Location: response }
     );
