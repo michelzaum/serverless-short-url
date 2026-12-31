@@ -1,4 +1,4 @@
-import { PutCommand } from '@aws-sdk/lib-dynamodb';
+import { PutCommand, GetCommand } from '@aws-sdk/lib-dynamodb';
 
 import { dynamoDBClient } from '../dynamodb/dynamoDbClient';
 import { LinkRepository } from "../../../domain/repositories/linkRepository";
@@ -16,5 +16,16 @@ export class DynamoDbLinkRepository implements LinkRepository {
     });
 
     await dynamoDBClient.send(command);
+  }
+
+  async redirectShortUrl(code: string) {
+    const command = new GetCommand({
+      TableName: process.env.SHORT_LINKS_TABLE,
+      Key: { code },
+    });
+
+    const { Item } = await dynamoDBClient.send(command);
+
+    return Item;
   }
 }

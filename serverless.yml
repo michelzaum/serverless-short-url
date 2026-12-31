@@ -15,6 +15,7 @@ provider:
         - Effect: Allow
           Action:
             - dynamodb:PutItem
+            - dynamodb:GetItem
           Resource:
             - !GetAtt LinksTable.Arn
   environment:
@@ -48,6 +49,12 @@ functions:
       - httpApi:
           path: /url
           method: post
+  redirectShortUrl:
+    handler: src/presentation/http/handlers/redirectShortUrl.handler
+    events:
+      - httpApi:
+          path: /{code}
+          method: get
 
 resources:
   Resources:
