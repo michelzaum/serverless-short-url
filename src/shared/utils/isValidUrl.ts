@@ -1,4 +1,6 @@
-export function isValidUrl(url: string): boolean {
+export function isValidUrl(url: unknown): boolean {
+  if (typeof url !== 'string') return false;
+
   try {
     const newUrl = new URL(url);
 
